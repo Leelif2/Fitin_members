@@ -120,3 +120,6 @@ html[data-theme="light"] .mc-bodies { --mc-card: #2A2A2C; }
   .mc-row2 { grid-template-columns: 1fr 1fr; }
   .mc-card { padding: 20px; }
 }
+
+.mc-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#calib-title { scroll-margin-top: 90px; }

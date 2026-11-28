@@ -36,6 +36,12 @@ const PAL_TEXT = {
   active: [['Active', '활동적'], ['You work on your feet or walk a lot, and train about an hour almost every day.', '서서 일하거나 많이 걷고, 거의 매일 1시간 정도 운동합니다.']],
   very: [['Very active', '매우 활동적'], ['Physical work, or long and hard training every day. Levels above 2.40 are hard to keep up for long.', '육체노동을 하거나 매일 오래·강하게 훈련합니다. 2.40을 넘는 수준은 오래 유지하기 어렵습니다.']],
 };
+// 버튼마다 붙는 예시 (2026-11-29 회원 제안)
+const PAL_EXAMPLE = {
+  sedentary: ['e.g. office or study + training 2–3 times a week', '예: 사무직·학생 + 주 2~3회 운동'],
+  active: ['e.g. office job + 1 hour of exercise every day', '예: 사무직 + 매일 1시간 운동'],
+  very: ['e.g. 2+ hours of hard training a day, or physical labor', '예: 하루 2시간 이상 고강도 훈련 또는 육체노동'],
+};
 const GOAL_TEXT = {
   cut1: ['Lose 1%/wk', '감량 주 1%'], cut075: ['Lose 0.75%/wk', '감량 주 0.75%'], cut05: ['Lose 0.5%/wk', '감량 주 0.5%'],
   maintain: ['Maintain', '유지'], gain025: ['Gain 0.25%/wk', '증량 주 0.25%'], gain05: ['Gain 0.5%/wk', '증량 주 0.5%'],
@@ -241,6 +247,7 @@ function renderPal() {
   slots.pal.replaceChildren(textEl('span', 'mc-label', 'Activity level (PAL)', '활동 수준 (PAL)'),
     seg('palRange', Object.keys(M.PAL_RANGES).map((k) => [k, PAL_TEXT[k][0]]), i.palRange, (v) => { i.palRange = v; i.pal = M.palForRange(v); renderPal(); update(); }, ['Activity level', '활동 수준']),
     textEl('p', 'mc-desc', ...PAL_TEXT[i.palRange][1]),
+    textEl('p', 'mc-hint', ...PAL_EXAMPLE[i.palRange]),
     slider({ id: 'pal', labelPair: ['PAL in this range', '이 범위 안의 PAL'], value: i.pal, min: r.min, max: r.max, step: M.PAL_STEP, format: (v) => v.toFixed(2), onInput: (v) => { i.pal = v; update(); } }));
 }
 function renderProtein() {
@@ -341,7 +348,14 @@ function renderResult(r) {
   kids.push(list);
   if (r.warnings.length) kids.push(el('div', 'mc-warns', r.warnings.map((w) => el('div', 'mc-warn', [icon('ph-warning'), textEl('span', '', ...WARN[w.code](w))]))));
   if (r.applied) kids.push(textEl('p', 'mc-note', `Your daily energy use is the measured correction from your two-week log (formula estimate ${f0(r.formulaTdee)} kcal).`, `하루 소모량은 2주 기록에서 계산한 실측 보정값입니다 (공식 추정 ${f0(r.formulaTdee)} kcal).`));
-  else kids.push(textEl('p', 'mc-src', 'Energy use: Mifflin-St Jeor (1990) BMR × FAO/WHO/UNU (2004) activity level.', '하루 소모량: Mifflin-St Jeor(1990) 기초대사량 × FAO/WHO/UNU(2004) 활동 수준.'));
+  else {
+    const note = el('p', 'mc-note', [textEl('span', '', 'This is a formula estimate — activity level is a guess. After two weeks of logging weight and intake, the measured correction replaces it and gets much closer to your real number. ', '이 숫자는 공식으로 낸 추정치예요. 활동 수준(PAL)은 어림값이라 실제와 차이가 날 수 있어요. 2주 이상 체중과 섭취량을 기록하면 실측 보정(평균 섭취량 − 체중 추세)으로 바꿔서 훨씬 정확해져요. ')]);
+    const link = textEl('a', '', 'Start logging ↓', '기록하러 가기 ↓');
+    link.href = '#calib-title';
+    note.append(link);
+    kids.push(note);
+  }
+  if (!r.applied) kids.push(textEl('p', 'mc-src', 'Energy use: Mifflin-St Jeor (1990) BMR × FAO/WHO/UNU (2004) activity level.', '하루 소모량: Mifflin-St Jeor(1990) 기초대사량 × FAO/WHO/UNU(2004) 활동 수준.'));
   box.replaceChildren(...kids);
 }
 
@@ -432,8 +446,10 @@ function renderCalibration() {
   clear.disabled = !state.rows.length;
   clear.addEventListener('click', () => { if (window.confirm(tr('Clear every row?', '기록을 모두 지울까요?'))) { state.rows = []; state.applied = false; changedRows(true); } });
 
+  const title = textEl('h2', '', 'Correct your real energy use with two weeks of logs', '2주 기록으로 실제 소모량 보정');
+  title.id = 'calib-title';
   wrap.replaceChildren(
-    textEl('h2', '', 'Correct your real energy use with two weeks of logs', '2주 기록으로 실제 소모량 보정'),
+    title,
     textEl('p', 'mc-desc', 'Log your morning weight and what you ate each day. From your weight trend and average intake we work out what you actually burn. Only rows with a date, weight and intake are used.', '매일 아침 체중과 하루 섭취 칼로리를 적어요. 체중 추세와 평균 섭취로 실제 소모량을 계산해요. 날짜·체중·섭취가 모두 있는 행만 써요.'),
     el('div', 'mc-table-wrap', [table]),
     el('div', 'mc-actions', [add, clear]),
