@@ -486,7 +486,7 @@
 - 사용자가 2026-11-26 SQL 실행 완료(당시 파일명 0048_macro_calculator.sql) → main에 합쳐 배포
 - 남은 일: 트레이너 화면에서 회원 목표 매크로 보기(이번 범위 밖, 제안만)
 
-## PT 끝나면 "오늘 PT 리포트" 메일 + 트레이너 추적 (2026-11-30, 0050, 브랜치 feature/post-pt-report — 배포 전)
+## PT 끝나면 "오늘 PT 리포트" 메일 + 트레이너 추적 (2026-11-30, 0050, SQL 실행 + main 배포 완료)
 
 - 결정(사용자): 건강 정보는 리포트 화면의 [선택] 별도 동의가 있을 때만 통증 칸 표시·저장 / 회차는 "N번째 PT"(참석한 PT 수) / 트레이너 계정 없음 → 관리자만, trainer_id 칸·정책은 미리 만들어 둠 / 세션 길이 = 슬롯(1시간), 없으면 50분 / 밤에도 바로 보내고, 실패하면 다음 날 08:00에 재시도 / 발신·답장은 식단 메일과 같은 방식(MEMBER_FROM, Reply-To 없음 — MEMBER_REPLY_TO 넣으면 붙음) / 메일 끄기 스위치는 pt-report.html "알림 설정"
 - 흐름: 참석 → DB 트리거가 pt_session_reports 칸 + notification_jobs(report, 종료 시각) 예약 → pg_cron 1분마다 pt_report_cron_tick(보낼 것 있을 때만 서버 호출) → api/pt-report-dispatch.js가 scheduled→sending 원자적으로 잡고 Resend 발송(Idempotency-Key {session}:{kind}) → 성공 시 3시간 뒤 리마인드 예약. 실패 1회 재시도 후 failed. 반송·스팸 신고는 api/resend-webhook.js(Svix 서명 확인) → failed + 메일 반송, 주소 해시로 이후 자동 발송 중단
