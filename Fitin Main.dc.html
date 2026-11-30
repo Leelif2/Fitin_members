@@ -37,7 +37,6 @@
   @media (max-width: 480px) {
     h1:not(.home-title) { font-size: 24px !important; line-height: 1.15 !important; }
     .hero-sub { font-size: 15px !important; }
-    .workflow-sub { font-size: 13px !important; }
     .promo-sub { font-size: 12px !important; }
   }
 
@@ -510,7 +509,6 @@
         <a class="btn btn-ghost" href="#routine" data-i18n-ko="루틴">Routines</a>
         <a class="btn btn-ghost" href="booking.html" data-i18n-ko="PT 예약">PT Booking</a>
         <a class="btn btn-ghost" href="lifts.html" data-i18n-ko="3대 운동">Three lifts</a>
-        <a class="btn btn-ghost" href="#workflow" data-i18n-ko="피드백">Feedback</a>
       </nav>
       <div class="fx-tools">
         <div id="lang-toggle-mount"></div>
@@ -837,7 +835,7 @@
       </div>
     </section>
 
-    <!-- 데모에는 없지만 기능·메뉴 링크(#routine, #workflow)가 걸려 있어 남긴 섹션 -->
+    <!-- 데모에는 없지만 기능·메뉴 링크(#routine)가 걸려 있어 남긴 섹션 -->
   <!-- 루틴: 초보자 근성장 루틴 요약 → 전체는 beginner-routine.html (2026-11-22) -->
   <section id="routine" class="fx-in">
     <p class="sec-head" data-i18n-ko="루틴">Routines</p>
@@ -887,36 +885,6 @@
         <p class="promo-sub" style="font-size:13px;color:var(--color-neutral-500);margin:0;max-width:52ch" data-i18n-ko="예약은 매일 열려 있습니다. 이번 주와 다음 주 시간 중 원하는 시간을 골라 예약하세요.">Booking is open every day. Pick any slot from this week or next.</p>
       </div>
       <a class="btn btn-primary" href="booking.html" style="padding:12px 20px;font-size:16px;white-space:nowrap"><i class="ph ph-calendar-check"></i><span data-i18n-ko="예약 화면 열기">Open PT booking</span></a>
-    </div>
-  </section>
-
-  <section id="workflow" class="fx-in">
-    <p class="sec-head" data-i18n-ko="세션 이후">After the session</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start">
-      <div>
-        <h2 style="max-width:24ch;margin-bottom:16px" data-i18n-ko="피드백 폼이 알아서 발송됩니다.">The feedback form sends itself.</h2>
-        <p class="workflow-sub" style="color:var(--color-neutral-400);max-width:52ch" data-i18n-ko="PT 세션이 완료 처리되면, 참석한 모든 학생에게 주간 피드백 폼이 자동으로 발송됩니다. 단체 채팅방에서 따로 독촉할 필요가 없습니다.">When a PT session is marked complete, Fitin sends the weekly feedback form to every student who attended. No chasing, no reminders in the group chat.</p>
-        <div style="display:grid;gap:10px;margin-top:20px;max-width:52ch">
-          <div style="display:flex;gap:10px;align-items:flex-start"><i class="ph ph-check-circle" style="color:var(--color-accent);font-size:18px;margin-top:2px"></i><div><b style="font-weight:500" data-i18n-ko="세션 종료">Session ends</b> <span style="color:var(--color-neutral-500)" data-i18n-ko="— 트레이너가 완료 처리">— trainer taps complete</span></div></div>
-          <div style="display:flex;gap:10px;align-items:flex-start"><i class="ph ph-paper-plane-tilt" style="color:var(--color-accent);font-size:18px;margin-top:2px"></i><div><b style="font-weight:500" data-i18n-ko="폼 발송">Form goes out</b> <span style="color:var(--color-neutral-500)" data-i18n-ko="— 이메일 + 앱 알림, 10분 이내">— email + app notification, within 10 minutes</span></div></div>
-          <div style="display:flex;gap:10px;align-items:flex-start"><i class="ph ph-chart-line-up" style="color:var(--color-accent);font-size:18px;margin-top:2px"></i><div><b style="font-weight:500" data-i18n-ko="응답 수집">Answers land with Fitin</b> <span style="color:var(--color-neutral-500)" data-i18n-ko="— 다음 주 루틴에 반영">— next week's routine adjusts</span></div></div>
-        </div>
-      </div>
-      <div class="card elev-md" style="padding:18px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
-          <i class="ph-fill ph-bell" style="color:var(--color-accent)"></i>
-          <span style="font-family:var(--font-heading)" data-i18n-ko="알림 미리보기">Notification preview</span>
-          <span class="tag tag-outline" style="margin-left:auto" data-i18n-ko="시뮬레이션">Simulated</span>
-        </div>
-        <div style="border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:14px;background:color-mix(in srgb, var(--color-accent) 7%, transparent)">
-          <div style="font-size:13px;color:var(--color-neutral-400);margin-bottom:6px">Fitin · to you</div>
-          <div style="font-family:var(--font-heading);font-size:16px;margin-bottom:6px" data-i18n-ko="오늘 PT 세션 어떠셨나요?">How was today's PT session?</div>
-          <div style="font-size:13px;color:var(--color-neutral-400);margin-bottom:12px" data-i18n-ko="2분, 7개 질문. 응답 내용이 다음 주 운동 강도를 정합니다.">Two minutes, seven questions. Your answers set next week's load.</div>
-          <a class="btn btn-primary" href="https://forms.gle/qcTqoCznB4gGMN9bA" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right"></i><span data-i18n-ko="피드백 폼 열기">Open feedback form</span></a>
-        </div>
-        <button class="btn btn-secondary btn-block" onClick="{{ simulateSend }}" style="margin-top:12px"><i class="ph ph-paper-plane-tilt"></i><span data-i18n-ko="세션 완료 처리 &amp; 전송">Mark session complete &amp; send</span></button>
-        <div style="font-size:12px;color:var(--color-accent-300);min-height:18px;margin-top:8px">{{ sendStatus }}</div>
-      </div>
     </div>
   </section>
 
@@ -1307,7 +1275,7 @@ function api() {
 
 class Component extends DCLogic {
   state = {
-    level: null, toast: "", sendStatus: "", lang: (localStorage.getItem('fitin-lang') || 'en'),
+    level: null, toast: "", lang: (localStorage.getItem('fitin-lang') || 'en'),
     user: null, myName: "", myGender: null, mealOpen: true, mealTab: null, menus: null, menusError: false, filter: 'all', sheet: null,
     meetups: null, meetupsError: false, form: null, genderAsk: null,
     live: null, onlineCount: null, myNick: null, myShow: true, nickAsk: null, peopleOpen: false, unread: 0,
@@ -1655,13 +1623,6 @@ class Component extends DCLogic {
     return {
       showKorean: this.props.showKorean ?? true,
       preview: isKo ? PREVIEW_KO : PREVIEW_EN,
-      simulateSend: () => {
-        this.setState({
-          sendStatus: isKo ? "6명의 학생에게 전송됨 · forms.gle/qcTqoCznB4gGMN9bA" : "Sent to 6 students · forms.gle/qcTqoCznB4gGMN9bA"
-        });
-        this.flash(isKo ? "피드백 폼이 6명의 학생에게 전송되었습니다" : "Feedback form sent to 6 students");
-      },
-      sendStatus: this.state.sendStatus,
       toast: this.state.toast,
       ...this.homeVals(isKo)
     };
