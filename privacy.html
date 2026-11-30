@@ -40,6 +40,7 @@
           <tr><td>멤버십</td><td>요금제, 운동 요일(운영자 배정), 시작일·만료일, 결제 회차·금액·입금 상태, 출석, 대기 등록, 이전에 신청한 보강 기록</td></tr>
           <tr><td>게더링·등산·이벤트</td><td>신청·취소 내역</td></tr>
           <tr><td>식단 상담 (선택)</td><td>목표, 나이·키·현재 체중·목표 체중(별도 동의), 운동 빈도·평소 활동량, 하루 식사 횟수, 학식 이용 빈도, 주로 먹는 곳, 하루 식비, 못 먹는 음식(알레르기 등 건강 정보 — 적은 경우에만, 별도 동의), 인스타그램 아이디(선택), 남긴 말, 운영자 메모·처리 상태, 운영자가 보낸 식단(칼로리·단백질·탄수화물·지방, 끼니별 가이드)</td></tr>
+          <tr><td>PT 리포트 (선택)</td><td>운동 부위, 종목·무게·세트·횟수, 배운 자세 포인트·새로 알게 된 것·어려운 동작, 운동 강도·컨디션·만족도, 개인 운동 계획 횟수, 다음 집중 목표, 다짐, 트레이너에게 남긴 말, 링크 발송·열람·제출 시각. 통증 부위·메모는 건강 정보로 별도 동의한 경우에만 수집</td></tr>
           <tr><td>운동 기록 (선택)</td><td>기록한 날짜, 운동 이름, 세트별 무게·반복 수(또는 초), 메모</td></tr>
           <tr><td>매크로 계산기 (선택, "계정에 저장" 동의 시에만)</td><td>성별, 나이, 키, 체중, 체지방률 또는 목·허리·엉덩이 둘레, 활동 수준, 목표, 단백질·지방 설정, 날짜별 아침 체중과 하루 섭취 칼로리 (동의하지 않으면 회원의 브라우저에만 저장되고 운영자는 볼 수 없음)</td></tr>
           <tr><td>모임(같이 밥·운동)</td><td>모임 제목, 장소, 시간, 인원, 진행 언어, 참여자 목록</td></tr>
@@ -76,6 +77,7 @@
           <tr><td>식단 상담 신청 · 받은 식단</td><td>회원 탈퇴 또는 삭제 요청 시 지체 없이 파기</td></tr>
           <tr><td>운동 기록</td><td>회원이 직접 지우거나 회원 탈퇴 시 지체 없이 파기</td></tr>
           <tr><td>매크로 계산기</td><td>"계정에 저장" 체크를 풀거나 회원 탈퇴 시 지체 없이 파기</td></tr>
+          <tr><td>PT 리포트</td><td>회원 탈퇴 시 지체 없이 파기. 통증 정보는 건강 정보 동의를 철회하면 즉시 파기. 리포트 링크는 72시간 뒤 만료</td></tr>
           <tr><td>사이트 알림함</td><td>회원 탈퇴 또는 삭제 요청 시 지체 없이 파기</td></tr>
           <tr><td>로그인 기록</td><td>회원 탈퇴(삭제 요청) 시까지 보관하며, 탈퇴하면 지체 없이 함께 파기. 단, 회원 계정과 연결되지 않은 기록(가입되지 않은 이메일의 로그인 실패 등)은 부정 이용 방지를 위해 1년 보관 후 자동 파기</td></tr>
           <tr><td>대금 결제·입금 및 환불 기록</td><td>5년 (「전자상거래 등에서의 소비자보호에 관한 법률」). 탈퇴하더라도 이름·연락처 등 회원정보와의 연결을 끊고 결제일·금액·입금 상태·구매 항목만 5년간 분리 보관한 뒤 파기</td></tr>
@@ -94,7 +96,7 @@
           <tr><td>Supabase Inc.</td><td>회원 인증, 데이터베이스 저장</td><td>대한민국 (서울 리전)</td><td>1번의 모든 항목</td></tr>
           <tr><td>Vercel Inc.</td><td>웹사이트 운영, 로그인 기록 처리</td><td>미국 등 (전 세계 서버)</td><td>접속 기록, IP 주소, 브라우저 정보</td></tr>
           <tr><td>Anthropic PBC</td><td>시간표 사진에서 수업 시간 읽기 (AI)</td><td>미국</td><td>이용자가 올린 시간표 사진</td></tr>
-          <tr><td>Resend, Inc.</td><td>알림 이메일 발송 (운영자에게 예약·신청 알림, 회원에게 예약 확정·취소·멤버십 시작·학생증 승인 결과·운동 일정·식단 도착 알림)</td><td>미국</td><td>이름, 닉네임, 학교, 이메일, 예약 시간, 신청 내용(식단 상담 답변·나이·키·체중·인스타그램 아이디·학번 포함), 회원에게 보낸 식단의 칼로리·영양소</td></tr>
+          <tr><td>Resend, Inc.</td><td>알림 이메일 발송 (운영자에게 예약·신청 알림, 회원에게 예약 확정·취소·멤버십 시작·학생증 승인 결과·운동 일정·식단 도착 알림, PT가 끝난 뒤 리포트 작성 링크)</td><td>미국</td><td>이름, 닉네임, 학교, 이메일, 예약 시간, PT 날짜·회차(리포트 내용은 보내지 않음), 신청 내용(식단 상담 답변·나이·키·체중·인스타그램 아이디·학번 포함), 회원에게 보낸 식단의 칼로리·영양소</td></tr>
         </tbody>
       </table>
       <p class="legal-note">이전 시기·방법: 서비스 이용 시 네트워크를 통해 전송. 보유 기간: 위탁 계약 종료 또는 3번의 보유 기간까지(시간표 사진은 Anthropic 정책에 따른 기간 후 삭제되며 AI 학습에 쓰이지 않음). 국외 이전을 원하지 않으면 시간표 사진 대신 수업을 직접 입력할 수 있습니다.</p>
@@ -151,6 +153,7 @@
           <tr><td>Membership</td><td>Plan, workout days (assigned by the trainer), start/end dates, payment installments, amounts and status, attendance, waitlist, past make-up bookings</td></tr>
           <tr><td>Gatherings, hikes, events</td><td>Sign-ups and cancellations</td></tr>
           <tr><td>Diet consultation (optional)</td><td>Goal, age, height, current and goal weight (separate consent), workout frequency and daily activity, meals per day, how often you eat at the cafeteria, where you usually eat, daily food budget, foods you can’t eat (including allergies — health information, only if you fill it in, with separate consent), Instagram username (optional), your message, the operator’s notes and status, the meal plan the operator sends (calories, protein, carbs, fat and meal guide)</td></tr>
+          <tr><td>PT report (optional)</td><td>Body parts, exercises with weight, sets and reps, the form cue you learned, new things and hard moves, effort, condition and satisfaction, planned solo workouts, next focus, your pledge, your note to the trainer, and when the link was sent, opened and submitted. Pain areas and notes are health information and are collected only with separate consent</td></tr>
           <tr><td>Workout log (optional)</td><td>Date, exercise, weight and reps (or seconds) for each set, your note</td></tr>
           <tr><td>Macro calculator (optional, only if you tick “Save to my account”)</td><td>Sex, age, height, weight, body fat or neck/waist/hip measurements, activity level, goal, protein and fat settings, and morning weight and daily calories by date (without that consent it stays in your browser and the operator can’t see it)</td></tr>
           <tr><td>Meetups (eat, work out)</td><td>Title, place, time, group size, language, participants</td></tr>
@@ -187,6 +190,7 @@
           <tr><td>Diet consultation requests and meal plans</td><td>Deleted without delay when you leave or ask us to delete it</td></tr>
           <tr><td>Workout log</td><td>Deleted when you delete an entry or leave</td></tr>
           <tr><td>Macro calculator</td><td>Deleted when you untick “Save to my account” or leave</td></tr>
+          <tr><td>PT reports</td><td>Deleted when you leave. Pain information is deleted as soon as you withdraw health-information consent. Report links expire after 72 hours</td></tr>
           <tr><td>Site notifications (inbox)</td><td>Deleted without delay when you leave or ask us to delete it</td></tr>
           <tr><td>Log-in records</td><td>Kept while you're a member and deleted without delay, together with your account, when you leave (or ask us to delete it). Records not linked to any account (e.g. failed log-ins with an unregistered email) are kept for 1 year to prevent misuse, then deleted automatically</td></tr>
           <tr><td>Payment, deposit and refund records</td><td>5 years (Act on Consumer Protection in Electronic Commerce). After withdrawal, the record is separated from your member information (name, contact, etc.); only the payment date, amount, payment status and purchased item are kept separately for 5 years, then destroyed</td></tr>
@@ -205,7 +209,7 @@
           <tr><td>Supabase Inc.</td><td>Log-in and database</td><td>Republic of Korea (Seoul region)</td><td>Everything in section 1</td></tr>
           <tr><td>Vercel Inc.</td><td>Website hosting, log-in record processing</td><td>United States and other countries (global servers)</td><td>Access logs, IP address, browser info</td></tr>
           <tr><td>Anthropic PBC</td><td>Reading class times from timetable photos (AI)</td><td>United States</td><td>Timetable photos you upload</td></tr>
-          <tr><td>Resend, Inc.</td><td>Sending notification emails (to the operator about bookings and applications; to members about booking confirmations and cancellations, membership start, student ID results, workout schedule and meal plans)</td><td>United States</td><td>Name, nickname, school, email, booking time, application details (including diet consult answers, age, height and weight, Instagram username and student ID number), and the calories and nutrients of the meal plan sent to you</td></tr>
+          <tr><td>Resend, Inc.</td><td>Sending notification emails (to the operator about bookings and applications; to members about booking confirmations and cancellations, membership start, student ID results, workout schedule and meal plans; a report link after each PT)</td><td>United States</td><td>Name, nickname, school, email, booking time, PT date and session number (never the report contents), application details (including diet consult answers, age, height and weight, Instagram username and student ID number), and the calories and nutrients of the meal plan sent to you</td></tr>
         </tbody>
       </table>
       <p class="legal-note">When and how: sent over the network while you use the service. Retention: until the service contract ends or the periods in section 3 (timetable photos are deleted under Anthropic's policy and are not used to train AI). If you don't want a transfer abroad, you can type your classes in instead of uploading a photo.</p>

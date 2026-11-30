@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- /pt-report/{토큰} 주소로도 열리므로 모든 상대 경로의 기준을 사이트 루트로 -->
+<base href="/">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Fitin — 오늘 PT 리포트 · PT report</title>
+<script>try{var t=localStorage.getItem('fitin-theme');if(t)document.documentElement.dataset.theme=t;var m=localStorage.getItem('fitin-view-mode');if(m)document.documentElement.dataset.viewMode=m;}catch(e){}</script>
+<link rel="stylesheet" href="_ds/nocturne-80ca4b25-89f2-4e0d-accf-6f8bf2e523f1/styles.css">
+<link rel="stylesheet" href="assets/view-toggle.css">
+<link rel="stylesheet" href="assets/lifts.css">
+<link rel="stylesheet" href="assets/pt-report.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+</head>
+<body>
+  <header class="lifts-header">
+    <div class="lifts-header-inner">
+      <a href="Fitin%20Main.dc.html" aria-label="Home"><img src="assets/logo.png" alt="Fitin Connection" width="40" height="40"></a>
+      <nav aria-label="Main">
+        <a class="btn btn-ghost" href="Fitin%20Main.dc.html" data-i18n-ko="홈">Home</a>
+        <a class="btn btn-ghost" href="mypage.html" data-i18n-ko="마이페이지">My page</a>
+      </nav>
+      <div class="lifts-header-tools"><div id="lang-toggle-mount"></div><div id="view-toggle-mount"></div></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="pr-shell" id="app">
+      <p class="pr-hint" id="loading" data-i18n-ko="불러오는 중…">Loading…</p>
+    </div>
+  </main>
+
+  <script src="assets/vendor/supabase-js.js"></script>
+  <script type="module" src="assets/pt-report.js"></script>
+</body>
+</html>

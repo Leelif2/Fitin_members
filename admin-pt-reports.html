@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fitin — PT 리포트 · PT reports</title>
+<script>try{var t=localStorage.getItem('fitin-theme');if(t)document.documentElement.dataset.theme=t;var m=localStorage.getItem('fitin-view-mode');if(m)document.documentElement.dataset.viewMode=m;}catch(e){}</script>
+<link rel="stylesheet" href="_ds/nocturne-80ca4b25-89f2-4e0d-accf-6f8bf2e523f1/styles.css">
+<link rel="stylesheet" href="assets/view-toggle.css">
+<link rel="stylesheet" href="assets/lifts.css">
+<link rel="stylesheet" href="assets/pt-report.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+</head>
+<body>
+  <header class="lifts-header">
+    <div class="lifts-header-inner">
+      <a href="Fitin%20Main.dc.html" aria-label="Home"><img src="assets/logo.png" alt="Fitin Connection" width="40" height="40"></a>
+      <nav aria-label="Admin">
+        <a class="btn btn-ghost" href="admin.html" data-i18n-ko="운영 관리">Operations</a>
+        <a class="btn btn-ghost" href="admin-pt-reports.html" aria-current="page" data-i18n-ko="PT 리포트">PT reports</a>
+        <a class="btn btn-ghost" href="admin-login-events.html" data-i18n-ko="로그인 기록">Login activity</a>
+      </nav>
+      <div class="lifts-header-tools"><div id="lang-toggle-mount"></div><div id="view-toggle-mount"></div></div>
+    </div>
+  </header>
+
+  <main class="ar-shell">
+    <h1 data-i18n-ko="PT 리포트">PT reports</h1>
+    <p class="ar-lead" data-i18n-ko="참석완료를 누르면 PT가 끝나는 시각에 회원에게 리포트 링크 메일이 가요. 세션당 메일 1통 + 리마인드 1통까지만 보내요.">When you mark a session attended, the member gets a report link by email when the PT ends. At most one email plus one reminder per session.</p>
+
+    <p id="loading" class="ar-empty" data-i18n-ko="관리자 권한을 확인하는 중…">Checking administrator access…</p>
+    <p id="denied" class="ar-empty" hidden data-i18n-ko="관리자 계정만 볼 수 있는 페이지입니다.">This page is for administrator accounts only.</p>
+
+    <div id="content" hidden>
+      <div class="ar-stats" id="stats" aria-label="Summary"></div>
+
+      <section class="ar-block" aria-labelledby="day-title">
+        <h2 id="day-title" data-i18n-ko="오늘 PT">Today’s PT</h2>
+        <div class="ar-tools">
+          <div class="field">
+            <label for="day" data-i18n-ko="날짜">Date</label>
+            <input class="input" id="day" type="date">
+          </div>
+        </div>
+        <p id="day-note" class="ar-empty" aria-live="polite"></p>
+        <div class="ar-table-wrap">
+          <table class="table">
+            <thead><tr>
+              <th data-i18n-ko="시간">Time</th><th data-i18n-ko="회원">Member</th><th data-i18n-ko="참석">Attendance</th>
+              <th data-i18n-ko="리포트">Report</th><th data-i18n-ko="작업">Actions</th>
+            </tr></thead>
+            <tbody id="day-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="ar-block" aria-labelledby="attn-title">
+        <h2 id="attn-title" data-i18n-ko="확인 필요 회원">Members to check on</h2>
+        <ul class="ar-attn" id="attn"></ul>
+      </section>
+
+      <section class="ar-block" aria-labelledby="member-title">
+        <h2 id="member-title" data-i18n-ko="회원별 기록">Reports by member</h2>
+        <div class="ar-tools">
+          <div class="field">
+            <label for="member" data-i18n-ko="회원">Member</label>
+            <select class="input" id="member"></select>
+          </div>
+        </div>
+        <div id="member-view"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/vendor/supabase-js.js"></script>
+  <script type="module" src="assets/admin-pt-reports.js"></script>
+</body>
+</html>
