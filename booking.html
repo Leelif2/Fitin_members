@@ -91,7 +91,7 @@
       </div>
     </div>
     <div class="schedule" id="schedule" aria-live="polite"></div>
-    <p class="booking-note" data-i18n-ko="회원당 같은 주에는 PT를 한 번만 예약할 수 있습니다. 이미 예약된 시간은 다른 회원에게 예약 완료로 표시됩니다. 취소는 세션 시작 24시간 전까지만 가능합니다. 그룹 PT 반 수업 시간(A반 월·목 19시, B반 화·금 19시)에는 1:1 예약을 할 수 없어요.">Each member may book one PT session per week. Reserved times are unavailable to other members. Cancellations close 24 hours before the session. 1:1 sessions can’t be booked during group classes (Class A Mon/Thu 19:00, Class B Tue/Fri 19:00).</p>
+    <p class="booking-note" data-i18n-ko="원하는 만큼 PT를 예약할 수 있습니다. 이미 예약된 시간은 다른 회원에게 예약 완료로 표시됩니다. 취소는 세션 시작 24시간 전까지만 가능합니다. 그룹 PT 반 수업 시간(A반 월·목 19시, B반 화·금 19시)에는 1:1 예약을 할 수 없어요.">Book as many PT sessions as you like. Reserved times are unavailable to other members. Cancellations close 24 hours before the session. 1:1 sessions can’t be booked during group classes (Class A Mon/Thu 19:00, Class B Tue/Fri 19:00).</p>
     <p class="booking-message" id="booking-message" role="status" aria-live="polite"></p>
   </main>
 
@@ -162,12 +162,6 @@
     const cancelCutoffMs = 24 * 3600000;
     let weekStart = getWeekStart(new Date());
     let selectedSlot = null;
-    // 관리자는 같은 주에 여러 시간을 예약할 수 있다 (0043). 여기서는 버튼만 열어 주고, 실제 허용 여부는 DB가 확인한다.
-    let isAdmin = false;
-    if (session) {
-      const { data: me } = await supabase.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
-      isAdmin = Boolean(me && me.role === 'admin');
-    }
 
     function getWeekStart(date) {
       const kst = new Date(date.getTime() + kstOffset);
@@ -265,7 +259,6 @@
     function renderWeek(slots, bookings) {
       const slotsByTime = new Map(slots.map((slot) => [new Date(slot.starts_at).getTime(), slot]));
       const ownBookingBySlot = new Map(bookings.map((booking) => [booking.slot_id, booking]));
-      const ownBookingThisWeek = bookings.some((booking) => slots.some((slot) => slot.id === booking.slot_id));
       const now = Date.now();
       const dayNames = document.documentElement.lang === 'ko'
         ? ['월', '화', '수', '목', '금', '토', '일']
@@ -311,9 +304,6 @@
             button.disabled = true;
           } else if (slot.is_booked) {
             button.textContent = text('예약 완료', 'Booked');
-            button.disabled = true;
-          } else if (ownBookingThisWeek && !isAdmin) {
-            button.textContent = text('주 1회 예약 완료', 'Weekly limit reached');
             button.disabled = true;
           } else {
             button.textContent = text('예약하기', 'Book');
