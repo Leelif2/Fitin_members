@@ -35,7 +35,7 @@
      instead of 3-4+ by shrinking just the worst offenders, not every
      paragraph on the page. */
   @media (max-width: 480px) {
-    h1:not(.home-title) { font-size: 24px !important; line-height: 1.15 !important; }
+    h1:not(.home-title):not(.fx-mission-text) { font-size: 24px !important; line-height: 1.15 !important; }
     .hero-sub { font-size: 15px !important; }
     .promo-sub { font-size: 12px !important; }
   }
@@ -403,7 +403,9 @@
   .fx-panel-card { margin: 0; padding: 24px 28px; border-radius: var(--r-card); background: var(--panel-card); color: var(--panel-ink); font-size: clamp(17px, 1.6vw, 20px); }
 
   .fx-mission { padding-top: clamp(40px, 6vw, 88px); padding-bottom: 0; }
-  .fx-mission-text { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
+  /* 글자 크기 = 칸 너비 기준(화면 보기 전환·실제 휴대폰 모두): 긴 둘째 줄이 한 줄에 들어가게 → 항상 두 줄 */
+  .fx-mission { container-type: inline-size; }
+  .fx-mission-text { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: clamp(11px, calc(100cqi / 29.5), 38px); line-height: 1.45; letter-spacing: -0.02em; word-break: keep-all; }
   .fx-mission-text > span { display: block; }
   #services { padding-top: clamp(28px, 4vw, 48px); }
   #services > .sec-head { border-top: 0; padding-top: 0; }
