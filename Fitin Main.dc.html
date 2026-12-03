@@ -402,6 +402,9 @@
   .fx-panel-r { flex: 1 1 420px; min-width: 0; align-self: flex-end; display: flex; flex-direction: column; gap: 12px; }
   .fx-panel-card { margin: 0; padding: 24px 28px; border-radius: var(--r-card); background: var(--panel-card); color: var(--panel-ink); font-size: clamp(17px, 1.6vw, 20px); }
 
+  .fx-mission { padding-top: clamp(40px, 6vw, 88px); padding-bottom: 0; }
+  .fx-mission-text { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
+  .fx-mission-text > span { display: block; }
   #services { padding-top: clamp(28px, 4vw, 48px); }
   #services > .sec-head { border-top: 0; padding-top: 0; }
   .fx-sec-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
@@ -527,6 +530,10 @@
   </header>
 
   <main>
+    <!-- 미션 문장: 들어오자마자 보이는 맨 위 (2026-12-03) -->
+    <section class="fx-in fx-mission">
+      <h1 class="fx-mission-text"><span data-i18n-ko="운동으로 사람을 연결해,">Connecting people through fitness,</span> <span data-i18n-ko="전 세계 누구나 함께 운동하는 크루에 속할 수 있는 세상을 만듭니다.">so everyone in the world has a crew to belong to.</span></h1>
+    </section>
     <!-- 멤버 홈: 왼쪽 = 밥·운동 / 오늘의 학식 / 실시간 모임, 오른쪽 = 3대 운동 랭킹 -->
     <section class="fx-in" id="services">
       <p class="sec-head fx-sec-row"><span data-i18n-ko="멤버 홈">Member home</span><span>{{ dateLabel }}</span></p>
