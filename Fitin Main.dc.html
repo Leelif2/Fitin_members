@@ -394,13 +394,15 @@
   .fx-campus-list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; font-size: 14px; color: var(--text-3); }
 
 
-  .fx-panel-wrap { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(24px, 4vw, 48px); }
-  .fx-panel { display: flex; flex-wrap: wrap; gap: 40px 80px; padding: clamp(32px, 6vw, 88px); border-radius: var(--r-band); background: var(--panel); color: var(--panel-ink); }
+  /* 크기는 칸 너비(cqi) 기준 → 실제 휴대폰·휴대폰 보기 모두 제목 2줄, 카드 문장 2줄 (2026-12-04) */
+  .fx-panel-wrap { container-type: inline-size; padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(24px, 4vw, 48px); }
+  .fx-panel { container-type: inline-size; display: flex; flex-wrap: wrap; gap: clamp(24px, 5cqi, 40px) 80px; padding: clamp(20px, 6cqi, 88px); border-radius: var(--r-band); background: var(--panel); color: var(--panel-ink); }
   .fx-panel-l { flex: 1 1 420px; min-width: 0; }
-  .fx-panel-label { margin: 0 0 24px; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--panel-text-3); }
-  .fx-panel-title { margin: 0; max-width: 14em; font-family: var(--f-serif); font-weight: 500; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.3; letter-spacing: -0.02em; color: var(--panel-ink); }
+  .fx-panel-label { margin: 0 0 clamp(12px, 4cqi, 24px); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--panel-text-3); }
+  .fx-panel-title { margin: 0; max-width: 14em; font-family: var(--f-serif); font-weight: 500; font-size: clamp(16px, calc(100cqi / 14.5), 44px); line-height: 1.3; letter-spacing: -0.02em; word-break: keep-all; color: var(--panel-ink); }
+  .fx-panel-title > span { display: block; }
   .fx-panel-r { flex: 1 1 420px; min-width: 0; align-self: flex-end; display: flex; flex-direction: column; gap: 12px; }
-  .fx-panel-card { margin: 0; padding: 24px 28px; border-radius: var(--r-card); background: var(--panel-card); color: var(--panel-ink); font-size: clamp(17px, 1.6vw, 20px); }
+  .fx-panel-card { margin: 0; padding: clamp(14px, 4cqi, 24px) clamp(16px, 4.5cqi, 28px); border-radius: var(--r-card); background: var(--panel-card); color: var(--panel-ink); font-size: clamp(13px, calc((100cqi - 32px) / 17), 20px); word-break: keep-all; }
 
   .fx-mission { padding-top: clamp(40px, 6vw, 88px); padding-bottom: 0; }
   /* 글자 크기 = 칸 너비 기준(화면 보기 전환·실제 휴대폰 모두): 긴 둘째 줄이 한 줄에 들어가게 → 항상 두 줄 */
@@ -782,7 +784,7 @@
       <div class="fx-panel">
         <div class="fx-panel-l">
           <p class="fx-panel-label" data-i18n-ko="소개">About</p>
-          <h2 class="fx-panel-title" data-i18n-ko="운동, 어디서부터 시작해야 할지 막막하셨나요?">Not sure where to start with training?</h2>
+          <h2 class="fx-panel-title"><span data-i18n-ko="운동, 어디서부터">Not sure where to start</span><span data-i18n-ko="시작해야 할지 막막하셨나요?">with training?</span></h2>
         </div>
         <div class="fx-panel-r">
           <p class="fx-panel-card" data-i18n-ko="8년 경력의 리더가 자세부터 습관까지 곁에서 알려드립니다.">A leader with 8 years of experience guides you from form to habits.</p>
