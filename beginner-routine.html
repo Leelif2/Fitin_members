@@ -43,15 +43,18 @@
       </div>
     </section>
 
+    <!-- 멤버십 회원이 아니면 여기에 안내 (0052) -->
+    <section class="br-section" id="br-lock" aria-live="polite" hidden></section>
+
     <!-- 2. 핵심 원칙 -->
-    <section class="br-section" aria-labelledby="principles-title">
+    <section class="br-section" data-member hidden aria-labelledby="principles-title">
       <p class="lifts-step" data-i18n-ko="01 / 핵심 원칙">01 / PRINCIPLES</p>
       <h2 id="principles-title" data-i18n-ko="이 네 가지만 지키세요">Four things to keep in mind</h2>
       <div class="br-principles" id="principles"></div>
     </section>
 
     <!-- 3·4. 주 3일 / 주 5일 -->
-    <section class="br-section" id="routines" aria-labelledby="routines-title">
+    <section class="br-section" id="routines" data-member hidden aria-labelledby="routines-title">
       <span id="week3" aria-hidden="true"></span><span id="week5" aria-hidden="true"></span>
       <p class="lifts-step" data-i18n-ko="02 / 루틴">02 / ROUTINE</p>
       <h2 id="routines-title" data-i18n-ko="요일별 운동">Day by day</h2>
@@ -67,7 +70,7 @@
     </section>
 
     <!-- 5. 중량 올리는 법 -->
-    <section class="br-section" aria-labelledby="progress-title">
+    <section class="br-section" data-member hidden aria-labelledby="progress-title">
       <p class="lifts-step" data-i18n-ko="03 / 중량 올리는 법">03 / ADDING WEIGHT</p>
       <h2 id="progress-title" data-i18n-ko="반복수를 먼저, 무게는 그다음">Reps first, then weight</h2>
       <p class="lifts-caption" data-i18n-ko="더블 프로그레션: 같은 무게로 반복수를 범위 끝까지 채운 다음에 무게를 올려요.">Double progression: keep the weight until every set hits the top of the rep range, then add weight.</p>
@@ -95,14 +98,14 @@
     </section>
 
     <!-- 6. 8주 시작 가이드 -->
-    <section class="br-section" aria-labelledby="timeline-title">
+    <section class="br-section" data-member hidden aria-labelledby="timeline-title">
       <p class="lifts-step" data-i18n-ko="04 / 8주 시작 가이드">04 / FIRST 8 WEEKS</p>
       <h2 id="timeline-title" data-i18n-ko="처음 8주는 이렇게">How the first 8 weeks go</h2>
       <ol class="br-timeline" id="timeline"></ol>
     </section>
 
     <!-- 내 운동 기록 -->
-    <section class="br-section" id="my-logs" aria-labelledby="logs-title">
+    <section class="br-section" id="my-logs" hidden aria-labelledby="logs-title">
       <p class="lifts-step" data-i18n-ko="05 / 내 기록">05 / MY LOG</p>
       <h2 id="logs-title" data-i18n-ko="최근 운동 기록">Recent workouts</h2>
       <p class="lifts-caption" data-i18n-ko="기록은 본인만 볼 수 있어요. 트레이너는 지도를 위해 볼 수 있어요.">Only you can see your log (your trainer can too, to coach you).</p>
@@ -110,7 +113,7 @@
     </section>
 
     <!-- 7. 안전 안내 -->
-    <section class="br-section" aria-labelledby="safety-title">
+    <section class="br-section" data-member hidden aria-labelledby="safety-title">
       <div class="br-safety" role="note">
         <i class="ph ph-first-aid-kit" aria-hidden="true"></i>
         <div>

@@ -1,11 +1,12 @@
 // 초보자 근성장 루틴 화면 (beginner-routine.html)
-// 루틴은 누구나 볼 수 있고, "기록하기"는 로그인한 회원만 쓸 수 있다(workout_logs, 0047 — 본인 기록만 읽기·쓰기·지우기).
+// 루틴은 멤버십 회원만 볼 수 있다: DB 함수 member_routines()(0052)가 회원에게만 내려준다.
+// "기록하기"는 workout_logs(0047) — 본인 기록만 읽기·쓰기·지우기. 멤버십이 끝나도 남긴 기록은 보고 지울 수 있다.
 // 회원이 쓴 메모 등은 모두 textContent로만 넣는다.
 import { supabase, currentPage } from './supabase-client.js';
 import { initViewToggle } from './view-toggle.js';
 import { initLangToggle } from './i18n.js';
 import { tr, textEl, el, datePair, kstToday, addDays } from './membership-ui.js';
-import { EXERCISES, ROUTINES, PRINCIPLES, TIMELINE, exerciseName, setsText, repsText } from './beginner-routine-data.js';
+import { EXERCISES, PRINCIPLES, TIMELINE, exerciseName, setsText, repsText } from './beginner-routine-data.js';
 
 initViewToggle();
 initLangToggle();
@@ -13,7 +14,9 @@ initLangToggle();
 const $ = (id) => document.getElementById(id);
 const lang = () => (document.documentElement.lang === 'ko' ? 'ko' : 'en');
 const pick = (pair) => tr(pair[0], pair[1]);
-const state = { plan: 'week3', session: null, logs: [], logsReady: false };
+const PLANS = ['week3', 'week5'];
+// access: loading | guest | membership_required | membership_pending | error | ok
+const state = { plan: 'week3', session: null, logs: [], logsReady: false, access: 'loading', routines: null };
 
 function say(en, ko, kind = '') {
   const m = $('br-message');
@@ -39,7 +42,8 @@ function renderTimeline() {
 
 // ── 주 3일 / 주 5일 ───────────────────────────────────────────────────
 function renderPlan() {
-  const plan = ROUTINES[state.plan];
+  const plan = state.routines?.[state.plan];
+  if (!plan) return;
   document.querySelectorAll('.br-tab').forEach((t) => {
     const on = t.dataset.plan === state.plan;
     t.setAttribute('aria-selected', String(on));
@@ -72,10 +76,10 @@ function renderPlan() {
 }
 
 function selectPlan(key, scroll) {
-  if (!ROUTINES[key]) return;
+  if (!PLANS.includes(key)) return;
   state.plan = key;
   renderPlan();
-  if (scroll) $('routines').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (scroll) $(state.access === 'ok' ? 'routines' : 'br-lock').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 document.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', (e) => {
   if (b.tagName === 'A') e.preventDefault();
@@ -105,6 +109,7 @@ async function loadLogs() {
 
 function renderLogArea(error) {
   const area = $('log-area');
+  $('my-logs').hidden = state.access !== 'ok' && !state.logs.length;
   if (!state.session) {
     const login = textEl('a', 'btn btn-primary', 'Log in to keep a workout log', '로그인하고 운동 기록하기');
     login.href = `login.html?next=${encodeURIComponent(currentPage())}`;
@@ -314,8 +319,41 @@ function openLog(row) {
 // 바깥(배경)을 누르면 닫기
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
+// ── 멤버십 회원 전용 ─────────────────────────────────────────────────
+const LOCK = {
+  guest: { title: ['For membership members', '멤버십 회원 전용 루틴이에요'], body: ['Sign up and get a membership to open the full routine. Already a member? Log in.', '회원가입하고 멤버십을 시작하면 전체 루틴을 볼 수 있어요. 이미 회원이라면 로그인해 주세요.'],
+    links: [['login', 'btn-primary', 'Log in', '로그인'], ['signup.html', 'btn-secondary', 'Sign up', '회원가입']] },
+  membership_required: { title: ['For membership members', '멤버십 회원 전용 루틴이에요'], body: ['Get a membership and the full 3-day and 5-day routines open right here.', '멤버십을 시작하면 주 3일·주 5일 루틴을 여기서 바로 볼 수 있어요.'],
+    links: [['membership.html', 'btn-primary', 'See memberships', '멤버십 보기']] },
+  membership_pending: { title: ['Almost there', '입금 확인을 기다리고 있어요'], body: ['The routine opens as soon as your payment is confirmed.', '입금이 확인되면 루틴이 바로 열려요.'],
+    links: [['membership.html', 'btn-secondary', 'Check my membership', '내 멤버십 확인']] },
+  error: { title: ['Couldn’t load the routine', '루틴을 불러오지 못했어요'], body: ['Please try again in a moment.', '잠시 후 다시 시도해 주세요.'], links: [] },
+};
+function renderAccess() {
+  const open = state.access === 'ok';
+  document.querySelectorAll('[data-member]').forEach((s) => { s.hidden = !open; });
+  const lock = $('br-lock');
+  const info = LOCK[state.access];
+  lock.hidden = !info;
+  if (!info) return;
+  const actions = el('div', 'br-hero-actions', info.links.map(([href, kind, en, ko]) => {
+    const a = textEl('a', `btn ${kind}`, en, ko);
+    a.href = href === 'login' ? `login.html?next=${encodeURIComponent(currentPage())}` : href;
+    return a;
+  }));
+  lock.replaceChildren(el('div', 'br-card br-lock-card', [
+    Object.assign(el('i', 'ph ph-lock-key'), { ariaHidden: 'true' }), textEl('h2', '', ...info.title), textEl('p', 'ms-muted', ...info.body), actions]));
+}
+async function loadRoutines() {
+  if (!state.session) { state.access = 'guest'; return; }
+  const { data, error } = await supabase.rpc('member_routines');
+  state.routines = data?.routines || null;
+  state.access = error || !data || (data.access === 'ok' && !state.routines) ? 'error' : data.access;
+}
+
 // ── 시작 ──────────────────────────────────────────────────────────────
 function renderAll() {
+  renderAccess();
   renderPrinciples();
   renderTimeline();
   renderPlan();
@@ -323,14 +361,16 @@ function renderAll() {
 }
 
 const fromHash = location.hash.replace('#', '');
-if (ROUTINES[fromHash]) state.plan = fromHash;
+if (PLANS.includes(fromHash)) state.plan = fromHash;
 renderPrinciples();
 renderTimeline();
-renderPlan();
-if (ROUTINES[fromHash]) requestAnimationFrame(() => $('routines').scrollIntoView({ block: 'start' }));
 
 const { data: { session } } = await supabase.auth.getSession();
 state.session = session;
+await loadRoutines();
+renderAccess();
+renderPlan();
+if (PLANS.includes(fromHash) && state.access === 'ok') requestAnimationFrame(() => $('routines').scrollIntoView({ block: 'start' }));
 if (session) await loadLogs();
 else renderLogArea();
 

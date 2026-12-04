@@ -127,3 +127,9 @@
 @media (max-width: 380px) {
   .br-principles { grid-template-columns: 1fr; }
 }
+
+/* 멤버십 회원 전용 안내 */
+.br-lock-card { display: grid; gap: 10px; justify-items: start; padding: 28px; }
+.br-lock-card > i { font-size: 28px; color: var(--text-2); }
+.br-lock-card h2 { margin: 0; font-size: 22px; }
+.br-lock-card p { margin: 0 0 8px; font-size: 15px; line-height: 1.7; }
