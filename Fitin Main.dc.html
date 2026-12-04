@@ -482,8 +482,9 @@
   .fx-step-title { margin: 20px 0 8px; font-family: var(--f-sans); font-size: 22px; font-weight: 500; letter-spacing: 0; }
   .fx-step p { margin: 0; color: var(--text-2); }
 
-  .fx-closing { padding-top: clamp(72px, 10vw, 144px); padding-bottom: clamp(72px, 10vw, 144px); }
-  .fx-closing-title { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: clamp(30px, 6.2vw, 92px); line-height: 1.22; letter-spacing: -0.03em; }
+  /* 글자 크기 = 칸 너비 기준 → 휴대폰·휴대폰 보기에서도 항상 두 줄 (2026-12-04) */
+  .fx-closing { container-type: inline-size; padding-top: clamp(72px, 10vw, 144px); padding-bottom: clamp(72px, 10vw, 144px); }
+  .fx-closing-title { margin: 0; font-family: var(--f-serif); font-weight: 500; font-size: clamp(18px, calc(100cqi / 14), 92px); line-height: 1.22; letter-spacing: -0.03em; word-break: keep-all; }
   .fx-closing-title > span { display: block; }
   .fx-footer { border-top: 1px solid var(--line); }
   .fx-footer-in { padding-top: 32px; padding-bottom: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; font-size: 13px; color: var(--text-3); }
